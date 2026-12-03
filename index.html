@@ -6,8 +6,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#14110d">
     <link rel="icon" href="/favicon.png" type="image/png" sizes="150x150">
-    <title>Каховка — гастропаб в Орле</title>
+    <title>Каховка — гастропаб в Орле | Меню и бронирование</title>
     <meta name="description" content="Гастропаб «Каховка» в Орле, ул. Тургенева, 16. Еда, разговоры, музыка — всё как надо. Забронировать стол по телефону +7 (4862) 44-53-63.">
+    <link rel="canonical" href="__SITE_URL__">
+    <meta property="og:url" content="__SITE_URL__">
+    <meta property="og:image" content="__SITE_URL__images/about/bar.webp">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Каховка",
+        "url": "__SITE_URL__",
+        "image": "__SITE_URL__images/about/bar.webp",
+        "hasMenu": "__SITE_URL__#menu",
+        "telephone": "+74862445363",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "ул. Тургенева, 16",
+          "addressLocality": "Орёл",
+          "addressCountry": "RU"
+        },
+        "sameAs": ["https://vk.ru/kakhovkabar", "https://t.me/kakhovka_rest"]
+      }
+    </script>
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ru_RU">
     <meta property="og:title" content="Каховка">
@@ -28,7 +49,7 @@
       <nav class="navigation" id="navigation" aria-label="Основная навигация">
         <a href="#about">О нас</a>
         <a href="#menu">Меню</a>
-        <a role="link" aria-disabled="true">Галерея</a>
+        <a href="#gallery">Галерея</a>
         <a href="#contacts">Контакты</a>
         <a class="button header-booking" href="tel:+74862445363" aria-label="Забронировать стол по телефону">Забронировать</a>
       </nav>
@@ -66,7 +87,7 @@
             <img src="/images/hero/стол_диван_стулья.webp" srcset="/images/hero/lounge-480.webp 480w, /images/hero/стол_диван_стулья.webp 853w" sizes="(max-width: 42rem) 100vw, (max-width: 64rem) 53vw, 41vw" alt="Стол и кожаный диван у окна" loading="lazy">
           </picture>
           <img src="/images/hero/интерьер.webp" srcset="/images/hero/dining-480.webp 480w, /images/hero/интерьер.webp 853w" sizes="(max-width: 55rem) 38vw, 30vw" alt="Картины в зале гастропаба" loading="lazy">
-          <img id="bar" src="/images/about/bar.webp" srcset="/images/about/bar-540.webp 540w, /images/about/bar.webp 853w" sizes="(max-width: 55rem) 38vw, 15vw" alt="Барная стойка с полками напитков" loading="lazy">
+          <img src="/images/about/bar.webp" srcset="/images/about/bar-540.webp 540w, /images/about/bar.webp 853w" sizes="(max-width: 55rem) 38vw, 15vw" alt="Барная стойка с полками напитков" loading="lazy">
         </div>
         <div class="about-copy">
           <p class="about-kicker" data-reveal>О гастропабе</p>
@@ -101,10 +122,10 @@
           </div>
         </div>
         <ul class="kitchen-categories" aria-label="Категории кухни">
-          <li><a href="#menu">Закуски</a></li>
-          <li><a href="#menu">Салаты</a></li>
-          <li><a href="#menu">Горячее</a></li>
-          <li><a href="#menu">Десерты</a></li>
+          <li><a href="#menu" data-category="starters">Закуски</a></li>
+          <li><a href="#menu" data-category="salads">Салаты</a></li>
+          <li><a href="#menu" data-category="hot-dishes">Горячее</a></li>
+          <li><a href="#menu" data-category="desserts">Десерты</a></li>
         </ul>
       </section>
       <section class="food-menu" id="menu" aria-labelledby="menu-title">
@@ -251,7 +272,7 @@
           <a href="#about">О нас</a>
           <a href="#menu">Меню</a>
           <a href="#gallery">Галерея</a>
-          <a href="#bar">Бар</a>
+          <a href="#kitchen">Кухня</a>
           <a href="#contacts">Контакты</a>
         </nav>
         <ul class="footer-contacts" aria-label="Контактная информация">

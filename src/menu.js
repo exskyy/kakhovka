@@ -1,3 +1,5 @@
+import { shortcutCategories } from './menu-filter.js';
+
 const groups = document.querySelector('#menu-groups');
 const rubles = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', minimumFractionDigits: 0 });
 const filters = document.querySelector('#menu-filters');
@@ -8,7 +10,8 @@ let categories = [];
 let previewCount = 6;
 let expanded = false;
 let requestedFull = location.hash === '#menu';
-let activeCategory = null;
+let requestedCategory;
+let activeCategories = [];
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -22,7 +25,7 @@ function render() {
   const preview = new Set([...dishes].sort((a, b) => Number(!!b.featured) - Number(!!a.featured)).slice(0, previewCount));
   groups.replaceChildren();
   for (const category of categories) {
-    if (expanded && activeCategory && category !== activeCategory) continue;
+    if (expanded && activeCategories.length && !activeCategories.includes(category)) continue;
     const visible = category.dishes.filter(dish => expanded || preview.has(dish));
     if (!visible.length) continue;
     const group = element('div', undefined, 'menu-group');
@@ -49,18 +52,19 @@ function render() {
 }
 
 function setExpanded(open) {
-  expanded = open && (categories.reduce((sum, category) => sum + category.dishes.length, 0) > previewCount);
+  expanded = open && categories.length > 0;
   render();
 }
 
 function buildFilters() {
+  activeCategories = shortcutCategories(requestedCategory, categories);
   filters.replaceChildren();
   for (const category of [null, ...categories]) {
     const button = element('button', category?.title ?? 'Все');
     button.type = 'button';
-    button.setAttribute('aria-pressed', String(category === activeCategory));
+    button.setAttribute('aria-pressed', String(category ? activeCategories.includes(category) : !activeCategories.length));
     button.addEventListener('click', () => {
-      activeCategory = category;
+      activeCategories = category ? [category] : [];
       for (const chip of filters.children) chip.setAttribute('aria-pressed', String(chip === button));
       render();
     });
@@ -74,7 +78,7 @@ async function fetchPublishedMenu() {
   const query = `{
     "previewCount": coalesce(*[_id == "menuSettings"][0].previewCount, 6),
     "categories": *[_type == "menuSection" && active != false] | order(sortOrder asc, _id asc) {
-      title, "dishes": *[_type == "menuItem" && section._ref == ^._id && available != false
+      _id, title, "dishes": *[_type == "menuItem" && section._ref == ^._id && available != false
         && defined(title) && price >= 0 && currency == "RUB"] | order(sortOrder asc, _id asc) {"name": title, price, currency, featured, description, weightGrams, volumeMl, pieceCount}
     }
   }`;
@@ -110,7 +114,12 @@ expand.addEventListener('click', () => {
   }
 });
 for (const link of document.querySelectorAll('a[href="#menu"]')) {
-  link.addEventListener('click', () => { requestedFull = true; setExpanded(true); });
+  link.addEventListener('click', () => {
+    requestedFull = true;
+    requestedCategory = link.dataset.category;
+    buildFilters();
+    setExpanded(true);
+  });
 }
 retry.addEventListener('click', load);
 load();
