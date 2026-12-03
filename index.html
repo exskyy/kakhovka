@@ -28,7 +28,6 @@
       <nav class="navigation" id="navigation" aria-label="Основная навигация">
         <a href="#about">О нас</a>
         <a href="#menu">Меню</a>
-        <a role="link" aria-disabled="true">Галерея</a>
         <a href="#contacts">Контакты</a>
         <a class="button header-booking" href="tel:+74862445363" aria-label="Забронировать стол по телефону">Забронировать</a>
       </nav>
@@ -85,7 +84,7 @@
           <h2 id="kitchen-title" data-reveal>Кухня</h2>
           <p class="kitchen-description" id="kitchen-description" data-reveal>Современная гастропаб-кухня с акцентом на вкус, качественные продукты и интересные сочетания. Знакомые блюда в авторском прочтении и сезонные позиции, которые хочется попробовать.</p>
           <div class="kitchen-actions">
-            <a class="button primary" href="#menu">Смотреть меню <span aria-hidden="true">→</span></a>
+            <a class="button primary" href="#menu">Смотреть меню</a>
             <a href="#menu">О кухне</a>
           </div>
         </div>
@@ -101,10 +100,10 @@
           </div>
         </div>
         <ul class="kitchen-categories" aria-label="Категории кухни">
-          <li><a href="#menu">Закуски</a></li>
-          <li><a href="#menu">Салаты</a></li>
-          <li><a href="#menu">Горячее</a></li>
-          <li><a href="#menu">Десерты</a></li>
+          <li><a href="#menu" data-menu-categories="kahovka-section-cold-starters kahovka-section-hot-starters">Закуски</a></li>
+          <li><a href="#menu" data-menu-categories="kahovka-section-salads">Салаты</a></li>
+          <li><a href="#menu" data-menu-categories="kahovka-section-hot-dishes">Горячее</a></li>
+          <li><a href="#menu" data-menu-categories="kahovka-section-desserts">Десерты</a></li>
         </ul>
       </section>
       <section class="food-menu" id="menu" aria-labelledby="menu-title">
@@ -250,8 +249,6 @@
         <nav class="footer-nav" aria-label="Навигация в подвале">
           <a href="#about">О нас</a>
           <a href="#menu">Меню</a>
-          <a href="#gallery">Галерея</a>
-          <a href="#bar">Бар</a>
           <a href="#contacts">Контакты</a>
         </nav>
         <ul class="footer-contacts" aria-label="Контактная информация">

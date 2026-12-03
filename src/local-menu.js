@@ -7,7 +7,7 @@ const categories = records.filter(row => row._type === 'menuSection').sort(byOrd
   const inPreview = previewSections.has(section._id.replace('kahovka-section-', ''));
   const dishes = records.filter(row => row.section?._ref === section._id).sort(byOrder)
     .map((item, index) => ({ ...item, name: item.title, featured: inPreview && index < 4 }));
-  return { title: section.title, dishes };
+  return { _id: section._id, title: section.title, dishes };
 });
 
 export const localMenu = { categories, previewCount: 16 };

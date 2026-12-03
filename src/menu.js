@@ -6,9 +6,8 @@ const retry = document.querySelector('#menu-retry');
 const status = document.querySelector('#menu-status');
 let categories = [];
 let previewCount = 6;
-let expanded = false;
-let requestedFull = location.hash === '#menu';
-let activeCategory = null;
+let expanded = location.hash === '#menu';
+let selectedIds = [];
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -22,7 +21,7 @@ function render() {
   const preview = new Set([...dishes].sort((a, b) => Number(!!b.featured) - Number(!!a.featured)).slice(0, previewCount));
   groups.replaceChildren();
   for (const category of categories) {
-    if (expanded && activeCategory && category !== activeCategory) continue;
+    if (expanded && selectedIds.length && !selectedIds.includes(category._id)) continue;
     const visible = category.dishes.filter(dish => expanded || preview.has(dish));
     if (!visible.length) continue;
     const group = element('div', undefined, 'menu-group');
@@ -42,15 +41,17 @@ function render() {
     group.append(element('h3', category.title), list);
     groups.append(group);
   }
-  filters.hidden = !expanded;
-  expand.hidden = dishes.length <= previewCount;
+  if (expanded && dishes.length && !groups.childElementCount) {
+    groups.append(element('p', 'В выбранной категории пока нет блюд.'));
+  }
+  for (const chip of filters.children) {
+    const id = chip.dataset.categoryId;
+    chip.setAttribute('aria-pressed', String(id ? selectedIds.includes(id) : !selectedIds.length));
+  }
+  filters.hidden = !expanded || !dishes.length;
+  expand.hidden = !dishes.length || (!expanded && dishes.length <= previewCount);
   expand.textContent = expanded ? 'Свернуть меню ↑' : 'Развернуть полное меню ↓';
   expand.setAttribute('aria-expanded', String(expanded));
-}
-
-function setExpanded(open) {
-  expanded = open && (categories.reduce((sum, category) => sum + category.dishes.length, 0) > previewCount);
-  render();
 }
 
 function buildFilters() {
@@ -58,10 +59,9 @@ function buildFilters() {
   for (const category of [null, ...categories]) {
     const button = element('button', category?.title ?? 'Все');
     button.type = 'button';
-    button.setAttribute('aria-pressed', String(category === activeCategory));
+    if (category) button.dataset.categoryId = category._id;
     button.addEventListener('click', () => {
-      activeCategory = category;
-      for (const chip of filters.children) chip.setAttribute('aria-pressed', String(chip === button));
+      selectedIds = category ? [category._id] : [];
       render();
     });
     filters.append(button);
@@ -74,7 +74,7 @@ async function fetchPublishedMenu() {
   const query = `{
     "previewCount": coalesce(*[_id == "menuSettings"][0].previewCount, 6),
     "categories": *[_type == "menuSection" && active != false] | order(sortOrder asc, _id asc) {
-      title, "dishes": *[_type == "menuItem" && section._ref == ^._id && available != false
+      _id, title, "dishes": *[_type == "menuItem" && section._ref == ^._id && available != false
         && defined(title) && price >= 0 && currency == "RUB"] | order(sortOrder asc, _id asc) {"name": title, price, currency, featured, description, weightGrams, volumeMl, pieceCount}
     }
   }`;
@@ -96,21 +96,26 @@ async function load() {
     previewCount = result.previewCount;
     status.textContent = categories.length ? '' : 'Меню пока не опубликовано.';
     buildFilters();
-    setExpanded(requestedFull);
+    render();
   } catch {
     status.textContent = 'Не удалось загрузить меню.';
     retry.hidden = false;
   }
 }
 expand.addEventListener('click', () => {
-  setExpanded(!expanded);
+  expanded = !expanded;
+  render();
   if (expanded) {
     filters.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
     document.querySelector('#menu').scrollIntoView();
   }
 });
 for (const link of document.querySelectorAll('a[href="#menu"]')) {
-  link.addEventListener('click', () => { requestedFull = true; setExpanded(true); });
+  link.addEventListener('click', () => {
+    selectedIds = link.dataset.menuCategories?.split(/\s+/) ?? [];
+    expanded = true;
+    render();
+  });
 }
 retry.addEventListener('click', load);
 load();

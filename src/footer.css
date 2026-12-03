@@ -61,7 +61,8 @@
 .footer-nav {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 3vw;
   align-items: start;
   margin: 1.15vw 0 .8vw;
   padding: 0 1vw 1vw 4.65vw;
