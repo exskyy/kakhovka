@@ -27,7 +27,7 @@ button { font: inherit; color: inherit; }
 }
 .skip-link:focus { transform: none; }
 
-.brand, h1 {
+.brand, h1, .loader-name {
   font-family: var(--serif);
   font-weight: 700;
   text-transform: uppercase;

@@ -11,7 +11,11 @@ const result = {
 };
 
 const byId = id => document.getElementById(id);
-const labels = () => Array.from(byId('menu-groups').querySelectorAll('li > span:first-child'), node => node.firstChild.textContent);
+const labels = () => {
+  const groups = byId('menu-groups');
+  const rows = groups.classList.contains('is-preview') ? 'li[data-preview]' : 'li';
+  return Array.from(groups.querySelectorAll('.menu-group:not([hidden]) ' + rows), row => row.firstChild.firstChild.textContent);
+};
 const response = data => ({ ok: true, json: async () => ({ result: data }) });
 
 beforeEach(() => {
@@ -75,7 +79,7 @@ it('открывает нужные разделы локального ката
   for (const [label, expected] of Object.entries(sections)) {
     Array.from(document.querySelectorAll('[data-menu-categories]')).find(link => link.textContent === label).click();
     const titles = selector => Array.from(document.querySelectorAll(selector), node => node.textContent).sort();
-    expect(titles('#menu-groups h3')).toEqual(expected);
+    expect(titles('#menu-groups .menu-group:not([hidden]) h3')).toEqual(expected);
     expect(titles('#menu-filters [aria-pressed="true"]')).toEqual(expected);
   }
 });
@@ -98,4 +102,15 @@ it('после ошибки сервера повторяет запрос по 
   expect(fetch).toHaveBeenCalledTimes(2);
   expect(byId('menu-retry').hidden).toBe(true);
   expect(byId('menu-status').textContent).toBe('');
+});
+
+it('сохраняет все блюда в документе и открывает подробности короткого меню', async () => {
+  fetch.mockResolvedValue(response({ ...result, previewCount: 6 }));
+  await import('../src/menu.js');
+  const detail = byId('menu-groups').querySelector('small');
+  expect(detail.textContent).toBe('200 г');
+  expect(byId('menu-expand').hidden).toBe(false);
+  byId('menu-expand').click();
+  expect(byId('menu-groups').classList.contains('is-preview')).toBe(false);
+  expect(byId('menu-groups').querySelector('small')).toBe(detail);
 });
