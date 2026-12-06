@@ -37,6 +37,7 @@
 .about::after { top: 0; right: 0; translate: 0 -30%; transform: rotate(180deg); }
 .about-gallery {
   display: grid;
+  aspect-ratio: 7 / 5;
   grid-template-columns: 292fr 185fr;
   grid-template-rows: 1.23fr 1fr;
   gap: 1.1vw;
