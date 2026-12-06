@@ -1,3 +1,4 @@
+import { shortcutCategories } from './menu-filter.js';
 import { fetchPublishedMenu } from './sanity-menu.js';
 
 const groups = document.querySelector('#menu-groups');
@@ -10,7 +11,8 @@ let categories = [];
 const emptySelection = document.createElement('p');
 emptySelection.textContent = 'В выбранной категории пока нет блюд.';
 let expanded = location.hash === '#menu';
-let selectedIds = [];
+let selectedId;
+let selectedShortcut;
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -53,9 +55,13 @@ function buildGroups(previewCount) {
 }
 
 function render() {
+  const hasSelection = Boolean(selectedId || selectedShortcut);
+  const selectedIds = selectedShortcut
+    ? shortcutCategories(selectedShortcut, categories).map(category => category._id)
+    : [selectedId];
   let hasVisibleGroup = false;
   for (const group of groups.querySelectorAll('.menu-group')) {
-    const selected = !selectedIds.length || selectedIds.includes(group.dataset.categoryId);
+    const selected = !hasSelection || selectedIds.includes(group.dataset.categoryId);
     group.hidden = expanded ? !selected : !group.querySelector('[data-preview]');
     if (!group.hidden) hasVisibleGroup = true;
   }
@@ -63,7 +69,7 @@ function render() {
   groups.classList.toggle('is-preview', !expanded);
   for (const chip of filters.children) {
     const id = chip.dataset.categoryId;
-    chip.setAttribute('aria-pressed', String(id ? selectedIds.includes(id) : !selectedIds.length));
+    chip.setAttribute('aria-pressed', String(id ? selectedIds.includes(id) : !hasSelection));
   }
   filters.hidden = !expanded || !categories.length;
   expand.hidden = !categories.length;
@@ -78,7 +84,8 @@ function buildFilters() {
     button.type = 'button';
     if (category) button.dataset.categoryId = category._id;
     button.addEventListener('click', () => {
-      selectedIds = category ? [category._id] : [];
+      selectedId = category?._id;
+      selectedShortcut = undefined;
       render();
     });
     filters.append(button);
@@ -126,7 +133,8 @@ expand.addEventListener('click', () => {
 });
 for (const link of document.querySelectorAll('a[href="#menu"]')) {
   link.addEventListener('click', () => {
-    selectedIds = link.dataset.menuCategories?.split(/\s+/) ?? [];
+    selectedId = undefined;
+    selectedShortcut = link.dataset.menuCategories;
     expanded = true;
     render();
   });

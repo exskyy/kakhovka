@@ -3,8 +3,8 @@ import { restaurantSeo } from './seo.js';
 import { fetchPublishedMenu } from './src/sanity-menu.js';
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), ['SITE_URL', 'VITE_SANITY_']);
-  const plugins = [restaurantSeo(env.SITE_URL)];
+  const env = loadEnv(mode, process.cwd(), ['SITE_URL', 'VITE_SITE_URL', 'VITE_SANITY_']);
+  const plugins = [restaurantSeo(env.SITE_URL || env.VITE_SITE_URL)];
 
   if (mode === 'github-pages') {
     plugins.push({

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "test": "vitest run tests",
+    "test": "vitest run tests && node --test menu-filter.test.js",
     "build": "vite build",
     "build:pages": "vite build --mode github-pages --base=/kakhovka/",
     "preview": "vite preview"
