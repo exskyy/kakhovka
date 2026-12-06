@@ -1,34 +1,34 @@
 import { defineConfig, loadEnv } from 'vite';
+import { restaurantSeo } from './seo.js';
+import { fetchPublishedMenu } from './src/sanity-menu.js';
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), 'VITE_');
-  const site = new URL(env.VITE_SITE_URL || 'https://kahovka.clients.site/');
-  if (site.protocol !== 'https:' || site.href !== site.origin + '/') {
-    throw new Error('VITE_SITE_URL должен содержать HTTPS-адрес корня сайта');
+  const env = loadEnv(mode, process.cwd(), ['SITE_URL', 'VITE_SITE_URL', 'VITE_SANITY_']);
+  const plugins = [restaurantSeo(env.SITE_URL || env.VITE_SITE_URL)];
+
+  if (mode === 'github-pages') {
+    plugins.push({
+      name: 'github-pages-menu',
+      apply: 'build',
+      async generateBundle() {
+        try {
+          const menu = await fetchPublishedMenu({
+            project: env.VITE_SANITY_PROJECT_ID || undefined,
+            dataset: env.VITE_SANITY_DATASET || undefined,
+            useCdn: false,
+          });
+          this.emitFile({ type: 'asset', fileName: 'menu.json', source: JSON.stringify(menu) });
+        } catch (error) {
+          this.error('Не удалось получить опубликованное меню Sanity для GitHub Pages: ' + error.message);
+        }
+      },
+    });
   }
 
   return {
-    build: { modulePreload: { polyfill: false } },
-    plugins: [{
-      name: 'site-metadata',
-      transformIndexHtml: {
-        order: 'pre',
-        handler: html => html.replaceAll('__SITE_URL__', site.href),
-      },
-      generateBundle() {
-        this.emitFile({
-          type: 'asset',
-          fileName: 'robots.txt',
-          source: 'User-agent: *\nAllow: /\nSitemap: ' + site.href + 'sitemap.xml\n',
-        });
-        this.emitFile({
-          type: 'asset',
-          fileName: 'sitemap.xml',
-          source: '<?xml version="1.0" encoding="UTF-8"?>\n' +
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-            '  <url><loc>' + site.href + '</loc></url>\n</urlset>\n',
-        });
-      },
-    }],
+    plugins,
+    build: {
+      modulePreload: { polyfill: false },
+    },
   };
 });

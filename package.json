@@ -4,12 +4,15 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "test": "node --test",
     "dev": "vite",
+    "test": "vitest run tests && node --test menu-filter.test.js",
     "build": "vite build",
+    "build:pages": "vite build --mode github-pages --base=/kakhovka/",
     "preview": "vite preview"
   },
   "devDependencies": {
-    "vite": "7.3.8"
+    "jsdom": "^26.1.0",
+    "vite": "7.3.8",
+    "vitest": "^4.1.12"
   }
 }

@@ -6,39 +6,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#14110d">
     <link rel="icon" href="/favicon.png" type="image/png" sizes="150x150">
-    <title>Каховка — гастропаб в Орле | Меню и бронирование</title>
-    <meta name="description" content="Гастропаб «Каховка» в Орле, ул. Тургенева, 16. Еда, разговоры, музыка — всё как надо. Забронировать стол по телефону +7 (4862) 44-53-63.">
-    <link rel="canonical" href="__SITE_URL__">
-    <meta property="og:url" content="__SITE_URL__">
-    <meta property="og:image" content="__SITE_URL__images/about/bar.webp">
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Restaurant",
-        "name": "Каховка",
-        "url": "__SITE_URL__",
-        "image": "__SITE_URL__images/about/bar.webp",
-        "hasMenu": "__SITE_URL__#menu",
-        "telephone": "+74862445363",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "ул. Тургенева, 16",
-          "addressLocality": "Орёл",
-          "addressCountry": "RU"
-        },
-        "sameAs": ["https://vk.ru/kakhovkabar", "https://t.me/kakhovka_rest"]
-      }
-    </script>
+    <title>Гастропаб «Каховка» в Орле — меню и бронирование столов</title>
+    <meta name="description" content="Меню и цены гастропаба «Каховка» в Орле. Ждём вас ежедневно с 12:00 на ул. Тургенева, 16. Забронировать стол можно по телефону +7 (4862) 44-53-63.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ru_RU">
-    <meta property="og:title" content="Каховка">
-    <meta property="og:description" content="Еда, разговоры, музыка — всё как надо. Орёл, ул. Тургенева, 16.">
+    <meta property="og:site_name" content="Каховка">
+    <meta property="og:title" content="Гастропаб «Каховка» в Орле — меню и бронирование столов">
+    <meta property="og:description" content="Меню, цены и часы работы. Орёл, ул. Тургенева, 16. Бронирование по телефону +7 (4862) 44-53-63.">
+    <link rel="preload" as="image" href="/images/hero/layers/01-wall.webp" fetchpriority="high">
     <link rel="stylesheet" href="/src/styles.css">
+    <script type="module" src="/src/loader.js"></script>
     <script type="module" src="/src/navigation.js"></script>
     <script type="module" src="/src/menu.js"></script>
     <script type="module" src="/src/text-reveal.js"></script>
   </head>
   <body class="first-screen" id="home">
+    <div class="page-loader" role="status" hidden>
+      <span class="loader-caption">Гастропаб · Орёл</span>
+      <span class="loader-name">Каховка</span>
+      <span class="loader-line" aria-hidden="true"></span>
+      <span class="loader-status">Загрузка…</span>
+    </div>
     <a class="skip-link" href="#main">К основному содержанию</a>
     <header class="header">
       <a class="brand" href="#home" aria-label="Каховка — на главную">Каховка</a>
@@ -80,14 +68,15 @@
           </div>
         </div>
       </section>
-      <section class="about" id="about" aria-labelledby="about-title">
+      <script src="/defer-backgrounds.js"></script>
+      <section class="about" id="about" aria-labelledby="about-title" data-defer-background>
         <div class="about-gallery" id="gallery">
           <picture>
             <source type="image/avif" srcset="/images/hero/lounge-480.avif 480w, /images/hero/lounge-853.avif 853w" sizes="(max-width: 42rem) 100vw, (max-width: 64rem) 53vw, 41vw">
-            <img src="/images/hero/стол_диван_стулья.webp" srcset="/images/hero/lounge-480.webp 480w, /images/hero/стол_диван_стулья.webp 853w" sizes="(max-width: 42rem) 100vw, (max-width: 64rem) 53vw, 41vw" alt="Стол и кожаный диван у окна" loading="lazy">
+            <img src="/images/hero/стол_диван_стулья.webp" srcset="/images/hero/lounge-480.webp 480w, /images/hero/стол_диван_стулья.webp 853w" sizes="(max-width: 42rem) 100vw, (max-width: 64rem) 53vw, 41vw" alt="Стол и кожаный диван у окна" width="853" height="1280" loading="lazy">
           </picture>
-          <img src="/images/hero/интерьер.webp" srcset="/images/hero/dining-480.webp 480w, /images/hero/интерьер.webp 853w" sizes="(max-width: 55rem) 38vw, 30vw" alt="Картины в зале гастропаба" loading="lazy">
-          <img src="/images/about/bar.webp" srcset="/images/about/bar-540.webp 540w, /images/about/bar.webp 853w" sizes="(max-width: 55rem) 38vw, 15vw" alt="Барная стойка с полками напитков" loading="lazy">
+          <img src="/images/hero/интерьер.webp" srcset="/images/hero/dining-480.webp 480w, /images/hero/интерьер.webp 853w" sizes="(max-width: 55rem) 38vw, 30vw" alt="Картины в зале гастропаба" width="853" height="1280" loading="lazy">
+          <img id="bar" src="/images/about/bar.webp" srcset="/images/about/bar-540.webp 540w, /images/about/bar.webp 854w" sizes="(max-width: 55rem) 38vw, 15vw" alt="Барная стойка с полками напитков" width="854" height="1280" loading="lazy">
         </div>
         <div class="about-copy">
           <p class="about-kicker" data-reveal>О гастропабе</p>
@@ -100,14 +89,14 @@
           </ul>
         </div>
       </section>
-      <section class="kitchen" id="kitchen" aria-labelledby="kitchen-title">
+      <section class="kitchen" id="kitchen" aria-labelledby="kitchen-title" data-defer-background>
         <div class="kitchen-copy">
           <p class="about-kicker kitchen-kicker" data-reveal>Наша кухня</p>
           <h2 id="kitchen-title" data-reveal>Кухня</h2>
           <p class="kitchen-description" id="kitchen-description" data-reveal>Современная гастропаб-кухня с акцентом на вкус, качественные продукты и интересные сочетания. Знакомые блюда в авторском прочтении и сезонные позиции, которые хочется попробовать.</p>
           <div class="kitchen-actions">
-            <a class="button primary" href="#menu">Смотреть меню <span aria-hidden="true">→</span></a>
-            <a href="#menu">О кухне</a>
+            <a class="button primary" href="#menu">Смотреть меню</a>
+            <a href="#kitchen-description">О кухне</a>
           </div>
         </div>
         <div class="kitchen-gallery">
@@ -122,20 +111,20 @@
           </div>
         </div>
         <ul class="kitchen-categories" aria-label="Категории кухни">
-          <li><a href="#menu" data-category="starters">Закуски</a></li>
-          <li><a href="#menu" data-category="salads">Салаты</a></li>
-          <li><a href="#menu" data-category="hot-dishes">Горячее</a></li>
-          <li><a href="#menu" data-category="desserts">Десерты</a></li>
+          <li><a href="#menu" data-menu-categories="starters">Закуски</a></li>
+          <li><a href="#menu" data-menu-categories="salads">Салаты</a></li>
+          <li><a href="#menu" data-menu-categories="hot-dishes">Горячее</a></li>
+          <li><a href="#menu" data-menu-categories="desserts">Десерты</a></li>
         </ul>
       </section>
-      <section class="food-menu" id="menu" aria-labelledby="menu-title">
+      <section class="food-menu" id="menu" aria-labelledby="menu-title" data-defer-background>
         <header class="menu-heading">
           <p>Гастропаб «Каховка»</p>
           <h2 id="menu-title">Кухня со вкусом</h2>
         </header>
         <div class="menu-frame">
           <p id="menu-status" role="status"></p>
-          <noscript>Для загрузки меню включите JavaScript.</noscript>
+          <noscript>Для загрузки меню включите JavaScript или уточните блюда и цены по телефону <a href="tel:+74862445363">+7 (4862) 44-53-63</a>.</noscript>
           <div id="menu-filters" aria-label="Категории меню" role="group" hidden></div>
           <div class="menu-groups" id="menu-groups"></div>
           <button class="menu-action" id="menu-expand" type="button" aria-expanded="false" aria-controls="menu-groups" hidden>Развернуть полное меню ↓</button>
@@ -143,7 +132,7 @@
         </div>
         <img class="menu-foliage" src="/images/about/menu-ficus.webp" width="960" height="640" alt="" loading="lazy">
       </section>
-      <section class="reasons" id="reasons" aria-labelledby="reasons-title">
+      <section class="reasons" id="reasons" aria-labelledby="reasons-title" data-defer-background>
         <header class="reasons-heading">
           <h2 id="reasons-title">Почему выбирают Каховку</h2>
           <p>Место, где сочетаются вкусная кухня, качественные напитки и особая атмосфера.</p>
@@ -171,7 +160,7 @@
           </li>
         </ul>
       </section>
-      <section class="reservation" id="reservation" aria-labelledby="reservation-title">
+      <section class="reservation" id="reservation" aria-labelledby="reservation-title" data-defer-background>
         <img class="reservation-backdrop" src="/images/reservation/backdrop.webp" width="1672" height="941" alt="" loading="lazy">
         <div class="reservation-copy">
           <p class="reservation-kicker">Бронирование</p>
@@ -224,7 +213,7 @@
           </div>
         </div>
       </section>
-      <section class="contacts" id="contacts" aria-labelledby="contacts-title">
+      <section class="contacts" id="contacts" aria-labelledby="contacts-title" data-defer-background>
         <div class="contacts-intro">
           <p class="contacts-kicker">Контакты</p>
           <h2 id="contacts-title">Как с нами<br> связаться</h2>
@@ -255,7 +244,7 @@
         <iframe class="contacts-map" title="Гастропаб «Каховка» на Яндекс Картах" src="https://yandex.ru/map-widget/v1/?oid=1297017577&amp;ol=biz&amp;z=17&amp;theme=dark" loading="lazy" allowfullscreen></iframe>
       </section>
     </main>
-    <footer class="site-footer" aria-label="Гастропаб «Каховка»">
+    <footer class="site-footer" aria-label="Гастропаб «Каховка»" data-defer-background>
       <div class="footer-main">
         <div class="footer-identity">
           <a class="footer-logo" href="#home" aria-label="Каховка — в начало страницы">
