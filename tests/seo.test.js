@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { build } from 'vite';
 import { JSDOM } from 'jsdom';
 import { restaurantSeo } from '../seo.js';
@@ -40,4 +40,28 @@ it('использует единый адрес для карты сайта, �
 
 it('отклоняет адрес отдельной страницы вместо корня сайта', () => {
   expect(() => restaurantSeo('https://example.test/menu')).toThrow(/SITE_URL/);
+});
+
+it('собирает меню и ресурсы для публикации в подпапке GitHub Pages', async () => {
+  const menu = { previewCount: 6, categories: [] };
+  const fetchMenu = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+    Response.json({ result: menu }),
+  );
+  try {
+    const { output } = await build({
+      mode: 'github-pages',
+      base: '/kakhovka/',
+      build: { write: false },
+      logLevel: 'silent',
+    });
+    const files = Object.fromEntries(output.map(file => [file.fileName, file.source]));
+    const { document } = new JSDOM(files['index.html']).window;
+    expect(document.querySelector('link[rel="stylesheet"]').getAttribute('href')).toMatch(/^\/kakhovka\/assets\/.+\.css$/);
+    expect(document.querySelector('script[type="module"][src]').getAttribute('src')).toMatch(/^\/kakhovka\/assets\/.+\.js$/);
+    expect(JSON.parse(files['menu.json'])).toEqual(menu);
+    expect(fetchMenu).toHaveBeenCalledOnce();
+    expect(fetchMenu.mock.calls[0][0].searchParams.get('perspective')).toBe('published');
+  } finally {
+    fetchMenu.mockRestore();
+  }
 });

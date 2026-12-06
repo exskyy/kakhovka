@@ -104,6 +104,16 @@ it('после ошибки сервера повторяет запрос по 
   expect(byId('menu-status').textContent).toBe('');
 });
 
+it('в демо запрашивает меню из сборки по адресу GitHub Pages', async () => {
+  vi.stubEnv('MODE', 'github-pages');
+  vi.stubEnv('BASE_URL', '/kakhovka/');
+  fetch.mockResolvedValue({ ok: true, json: async () => result });
+  await import('../src/menu.js');
+  expect(fetch).toHaveBeenCalledOnce();
+  expect(fetch).toHaveBeenCalledWith('/kakhovka/menu.json', { signal: expect.any(AbortSignal) });
+  expect(labels()).toEqual(['Цезарь']);
+});
+
 it('сохраняет все блюда в документе и открывает подробности короткого меню', async () => {
   fetch.mockResolvedValue(response({ ...result, previewCount: 6 }));
   await import('../src/menu.js');

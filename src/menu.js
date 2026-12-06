@@ -1,3 +1,5 @@
+import { fetchPublishedMenu } from './sanity-menu.js';
+
 const groups = document.querySelector('#menu-groups');
 const rubles = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', minimumFractionDigits: 0 });
 const filters = document.querySelector('#menu-filters');
@@ -83,30 +85,26 @@ function buildFilters() {
   }
 }
 
-async function fetchPublishedMenu() {
-  const project = import.meta.env.VITE_SANITY_PROJECT_ID || 'yraqwdi0';
-  const dataset = import.meta.env.VITE_SANITY_DATASET || 'production';
-  const query = `{
-    "previewCount": coalesce(*[_id == "menuSettings"][0].previewCount, 6),
-    "categories": *[_type == "menuSection" && active != false] | order(sortOrder asc, _id asc) {
-      _id, title, "dishes": *[_type == "menuItem" && section._ref == ^._id && available != false
-        && defined(title) && price >= 0 && currency == "RUB"] | order(sortOrder asc, _id asc) {"name": title, price, featured, description, weightGrams, volumeMl, pieceCount}
-    }
-  }`;
-  const url = new URL('https://' + project + '.apicdn.sanity.io/v2025-02-19/data/query/' + encodeURIComponent(dataset));
-  url.search = new URLSearchParams({ query, perspective: 'published' });
-  const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
-  if (!response.ok) throw new Error('Menu request failed');
-  return (await response.json()).result;
+async function getMenu() {
+  if (import.meta.env.DEV && import.meta.env.VITE_LOCAL_MENU_PREVIEW === 'true') {
+    return (await import('./local-menu.js')).localMenu;
+  }
+  if (import.meta.env.MODE === 'github-pages') {
+    const response = await fetch(import.meta.env.BASE_URL + 'menu.json', { signal: AbortSignal.timeout(12000) });
+    if (!response.ok) throw new Error('Не удалось получить меню из сборки');
+    return response.json();
+  }
+  return fetchPublishedMenu({
+    project: import.meta.env.VITE_SANITY_PROJECT_ID || undefined,
+    dataset: import.meta.env.VITE_SANITY_DATASET || undefined,
+  });
 }
 
 async function load() {
   retry.hidden = true;
   status.textContent = 'Загружаем меню…';
   try {
-    const result = import.meta.env.DEV && import.meta.env.VITE_LOCAL_MENU_PREVIEW === 'true'
-      ? (await import('./local-menu.js')).localMenu
-      : await fetchPublishedMenu();
+    const result = await getMenu();
     categories = result.categories.filter(category => category.dishes.length);
     const count = result.previewCount;
     buildGroups(Number.isInteger(count) && count > 0 ? count : 6);
